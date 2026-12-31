@@ -76,7 +76,7 @@ def test_load_repo_study_maps_the_files_and_validates_clean(repo_root):
     grid, catalogue = files(repo_root)
     assert [f["key"] for f in spec["factors"]] == ["topic", "ideology", "openness"]
     assert spec["factors"][0]["levels"][0] == {"id": "immigration_enforcement", "code": "immigr",
-                                               "slots": {"topic_phrase": "immigration enforcement"}}
+                                               "slots": {"topic_phrase": catalogue["shared"]["topic_phrase"]["immigration_enforcement"]}}
     assert all("code" not in lv for f in spec["factors"][1:] for lv in f["levels"])
     assert spec["nested"]["key"] == "role" and spec["nested"]["within"] == "ideology"
     assert spec["nested"]["max_per_level"] == grid["variants_per_level"]
@@ -355,7 +355,7 @@ def test_the_config_names_the_batteries_and_grid_the_repo_study_is_built_from(re
     spec = R.load_repo_study(root)
     assert spec["instrument"] == batteries and spec["randomization"]["n_per_cell"] == 30
     assert spec["repo"]["sources"] == {"grid": "prompts/grid-small.json",
-                                       "catalogue": "prompts/personas/catalogue.example.json",
+                                       "catalogue": src["catalogue"].relative_to(root).as_posix(),
                                        "batteries": "instruments/batteries-us.json", "config": "config.json"}
     assert not S.has_errors(S.validate_study(spec)) and R.repo_exact_reason(spec, root) is None
     assert "batteries" not in spec["run"] and "grid" not in spec["run"]
