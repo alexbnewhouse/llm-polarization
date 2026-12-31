@@ -22,9 +22,9 @@ personas, not in the grid. `harness/tests/test_grid.py` pins it.
 
 ## The persona catalogue and the randomizer (2026-09-14)
 
-`personas/catalogue.json` is what the randomizer reads (not yet written: the
-Notion task "Write the persona catalogue" fills it; `personas/catalogue.example.json`
-fixes the **format** with placeholder text and is what the tests run against).
+`personas/catalogue.json` is what the randomizer reads (draft `0.1-draft`, the pilot
+minimum of one role variant per level; `personas/catalogue.example.json`
+fixes the **format** with placeholder text and is what the harness tests run against).
 One JSON file:
 
 | Key | What it holds |
